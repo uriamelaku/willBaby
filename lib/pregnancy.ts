@@ -144,3 +144,13 @@ export function getPregnancyStatus(lmpDate: Date, today: Date): PregnancyStatus 
 export function findPregnancyStatus(lmpDate: Date, today: Date): PregnancyStatus | null {
   return validateLmp(lmpDate, today).valid ? getPregnancyStatus(lmpDate, today) : null;
 }
+
+/**
+ * Last content week of each pregnancy month, by the common Israeli count where the first month is
+ * weeks 1-6 and the ninth runs to the end (weeks 37-42).
+ */
+const MONTH_LAST_WEEKS = [6, 10, 14, 19, 23, 27, 32, 36, MAX_CONTENT_WEEK] as const;
+
+/** The pregnancy month (1..9) of a content week ("the 15th week" is month 4). */
+export const pregnancyMonth = (contentWeek: number): number =>
+  MONTH_LAST_WEEKS.findIndex((lastWeek) => contentWeek <= lastWeek) + 1 || MONTH_LAST_WEEKS.length;

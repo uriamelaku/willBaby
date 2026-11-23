@@ -192,10 +192,12 @@ test("the date calculator tells the week on a future date", async ({ page }) => 
   // Starts from the saved day 0 and today (15+2).
   await expect(calculator.getByLabel("תחילת ההיריון (יום 0)")).toHaveValue("2026-07-13");
   await expect(calculator.getByText("שבוע 15+2")).toBeVisible();
+  await expect(calculator.getByText("החודש הרביעי להיריון")).toBeVisible();
 
   await calculator.getByLabel("באיזה תאריך?").fill("2026-12-25");
   await expect(calculator.getByText("שבוע 23+4")).toBeVisible();
   await expect(calculator.getByText("השבוע ה-24 של ההיריון · שליש שני")).toBeVisible();
+  await expect(calculator.getByText("החודש השישי להיריון")).toBeVisible();
   await expect(calculator.getByText("115 ימים לפני התאריך המשוער")).toBeVisible();
 
   // Day 0 can be changed for the calculation only.

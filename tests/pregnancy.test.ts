@@ -8,6 +8,7 @@ import {
   getPregnancyStatus,
   lmpFromInput,
   parseLocalDate,
+  pregnancyMonth,
   validateLmp,
 } from "../lib/pregnancy";
 
@@ -279,5 +280,30 @@ describe("local calendar date, not UTC", () => {
 
   it("a date from a date input matches the same local date", () => {
     expect(getPregnancyStatus(parseLocalDate("2026-01-01"), date(2026, 1, 8, 1)).week).toBe(1);
+  });
+});
+
+describe("pregnancyMonth", () => {
+  it.each([
+    [1, 1],
+    [6, 1],
+    [7, 2],
+    [10, 2],
+    [11, 3],
+    [14, 3],
+    [15, 4],
+    [19, 4],
+    [20, 5],
+    [23, 5],
+    [24, 6],
+    [27, 6],
+    [28, 7],
+    [32, 7],
+    [33, 8],
+    [36, 8],
+    [37, 9],
+    [42, 9],
+  ])("week %i is month %i (the first month is weeks 1-6)", (week, month) => {
+    expect(pregnancyMonth(week)).toBe(month);
   });
 });

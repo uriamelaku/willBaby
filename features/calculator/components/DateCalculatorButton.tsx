@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 import { calculateWeekOn } from "@/features/calculator/calculator";
 import { daysLeftStatus } from "@/features/today/today";
-import { formatLocalDate } from "@/lib/pregnancy";
+import { formatLocalDate, pregnancyMonth } from "@/lib/pregnancy";
 
 /**
  * A small button on Today that opens the date calculator: which pregnancy week falls on a given
@@ -78,6 +78,9 @@ function Calculator({ lmpDate, today, onClose }: { lmpDate: string; today: Date;
             </p>
             <p className="text-sm">
               {t("contentWeek", { week: result.status.contentWeek, trimester: result.status.trimester })}
+            </p>
+            <p className="text-sm font-semibold">
+              {t("month", { month: pregnancyMonth(result.status.contentWeek) })}
             </p>
             <p className="text-sm text-muted">
               {t("dueDate", {
