@@ -285,25 +285,26 @@ describe("local calendar date, not UTC", () => {
 
 describe("pregnancyMonth", () => {
   it.each([
-    [1, 1],
-    [6, 1],
-    [7, 2],
-    [10, 2],
-    [11, 3],
-    [14, 3],
-    [15, 4],
-    [19, 4],
-    [20, 5],
-    [23, 5],
-    [24, 6],
-    [27, 6],
-    [28, 7],
-    [32, 7],
-    [33, 8],
-    [36, 8],
-    [37, 9],
-    [42, 9],
-  ])("week %i is month %i (the first month is weeks 1-6)", (week, month) => {
-    expect(pregnancyMonth(week)).toBe(month);
+    [1, 1, 1, 6],
+    [6, 1, 6, 6],
+    [7, 2, 1, 4],
+    [10, 2, 4, 4],
+    [11, 3, 1, 4],
+    [14, 3, 4, 4],
+    [15, 4, 1, 5],
+    [16, 4, 2, 5],
+    [19, 4, 5, 5],
+    [20, 5, 1, 4],
+    [23, 5, 4, 4],
+    [24, 6, 1, 4],
+    [27, 6, 4, 4],
+    [28, 7, 1, 5],
+    [32, 7, 5, 5],
+    [33, 8, 1, 4],
+    [36, 8, 4, 4],
+    [37, 9, 1, 6],
+    [42, 9, 6, 6],
+  ])("week %i is month %i, week %i of %i (the first month is weeks 1-6)", (contentWeek, month, week, weeks) => {
+    expect(pregnancyMonth(contentWeek)).toEqual({ month, week, weeks });
   });
 });

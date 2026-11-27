@@ -151,6 +151,19 @@ export function findPregnancyStatus(lmpDate: Date, today: Date): PregnancyStatus
  */
 const MONTH_LAST_WEEKS = [6, 10, 14, 19, 23, 27, 32, 36, MAX_CONTENT_WEEK] as const;
 
-/** The pregnancy month (1..9) of a content week ("the 15th week" is month 4). */
-export const pregnancyMonth = (contentWeek: number): number =>
-  MONTH_LAST_WEEKS.findIndex((lastWeek) => contentWeek <= lastWeek) + 1 || MONTH_LAST_WEEKS.length;
+export type PregnancyMonth = {
+  /** 1..9 */
+  month: number;
+  /** The week within the month, from 1. */
+  week: number;
+  /** How many weeks the month has (4-6). */
+  weeks: number;
+};
+
+/** The pregnancy month of a content week, and which week of that month it is ("the 16th week" is week 2 of 5 in month 4). */
+export function pregnancyMonth(contentWeek: number): PregnancyMonth {
+  const week = Math.min(Math.max(contentWeek, 1), MAX_CONTENT_WEEK);
+  const index = MONTH_LAST_WEEKS.findIndex((lastWeek) => week <= lastWeek);
+  const firstWeek = index === 0 ? 1 : MONTH_LAST_WEEKS[index - 1] + 1;
+  return { month: index + 1, week: week - firstWeek + 1, weeks: MONTH_LAST_WEEKS[index] - firstWeek + 1 };
+}

@@ -80,7 +80,7 @@ function Calculator({ lmpDate, today, onClose }: { lmpDate: string; today: Date;
               {t("contentWeek", { week: result.status.contentWeek, trimester: result.status.trimester })}
             </p>
             <p className="text-sm font-semibold">
-              {t("month", { month: pregnancyMonth(result.status.contentWeek) })}
+              {t("month", pregnancyMonth(result.status.contentWeek))}
             </p>
             <p className="text-sm text-muted">
               {t("dueDate", {
